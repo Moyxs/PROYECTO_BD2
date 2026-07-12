@@ -1,0 +1,85 @@
+Table Dim_Fecha {
+  SK_Fecha int [pk]
+  Fecha date
+  Anio int
+  Semestre int
+  Trimestre int
+  Mes int
+  NombreMes varchar
+  NumeroSemana int
+  NombreDiaSemana varchar
+}
+
+Table Dim_Categoria {
+  SK_Categoria int [pk, increment]
+  ProductCategoryID int
+  Name varchar
+}
+
+Table Dim_Subcategoria {
+  SK_Subcategoria int [pk, increment]
+  ProductSubcategoryID int
+  Name varchar
+  FK_Categoria int
+}
+
+Table Dim_Producto {
+  SK_Producto int [pk, increment]
+  ProductID int
+  Name varchar
+  ProductNumber varchar
+  StandardCost money
+  FK_Subcategoria int
+}
+
+Table Dim_Proveedor {
+  SK_Proveedor int [pk, increment]
+  VendorID int
+  AccountNumber varchar
+  Name varchar
+  CreditRating int
+  PreferredVendorStatus bool
+  ActiveFlag bool
+}
+
+Table Dim_MetodoEnvio {
+  SK_MetodoEnvio int [pk, increment]
+  ShipMethodID int
+  Name varchar
+  ShipBase money
+  ShipRate money
+}
+
+Table Dim_Empleado {
+  SK_Empleado int [pk, increment]
+  BusinessEntityID int
+  NombreCompleto varchar
+  JobTitle varchar
+  OrganizationLevel int
+}
+
+Table FT_Reabastecimiento_Logistico {
+  SK_Reabastecimiento int [pk, increment]
+  PurchaseOrderID int
+  PurchaseOrderDetailID int
+  FK_Fecha int
+  FK_Proveedor int
+  FK_MetodoEnvio int
+  FK_Empleado int
+  FK_Producto int
+  OrderQty int
+  UnitPrice money
+  LineTotal money
+  Freight money
+  TaxAmt money
+  SubTotal money
+  TotalDue money
+}
+
+Ref: Dim_Subcategoria.FK_Categoria > Dim_Categoria.SK_Categoria
+Ref: Dim_Producto.FK_Subcategoria > Dim_Subcategoria.SK_Subcategoria
+Ref: FT_Reabastecimiento_Logistico.FK_Fecha > Dim_Fecha.SK_Fecha
+Ref: FT_Reabastecimiento_Logistico.FK_Proveedor > Dim_Proveedor.SK_Proveedor
+Ref: FT_Reabastecimiento_Logistico.FK_MetodoEnvio > Dim_MetodoEnvio.SK_MetodoEnvio
+Ref: FT_Reabastecimiento_Logistico.FK_Empleado > Dim_Empleado.SK_Empleado
+Ref: FT_Reabastecimiento_Logistico.FK_Producto > Dim_Producto.SK_Producto
