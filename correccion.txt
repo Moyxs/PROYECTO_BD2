@@ -1,0 +1,22 @@
+;WITH Mapeo AS (
+    SELECT * FROM (VALUES
+        ('Mountain Bikes','Bikes'), ('Road Bikes','Bikes'), ('Touring Bikes','Bikes'),
+        ('Handlebars','Components'), ('Bottom Brackets','Components'), ('Brakes','Components'),
+        ('Chains','Components'), ('Cranksets','Components'), ('Derailleurs','Components'),
+        ('Forks','Components'), ('Headsets','Components'), ('Mountain Frames','Components'),
+        ('Pedals','Components'), ('Road Frames','Components'), ('Saddles','Components'),
+        ('Touring Frames','Components'), ('Wheels','Components'),
+        ('Bib-Shorts','Clothing'), ('Caps','Clothing'), ('Gloves','Clothing'),
+        ('Jerseys','Clothing'), ('Shorts','Clothing'), ('Socks','Clothing'),
+        ('Tights','Clothing'), ('Vests','Clothing'),
+        ('Bike Racks','Accessories'), ('Bike Stands','Accessories'), ('Bottles and Cages','Accessories'),
+        ('Cleaners','Accessories'), ('Fenders','Accessories'), ('Helmets','Accessories'),
+        ('Hydration Packs','Accessories'), ('Lights','Accessories'), ('Locks','Accessories'),
+        ('Panniers','Accessories'), ('Pumps','Accessories'), ('Tires and Tubes','Accessories')
+    ) AS t(Subcategoria, Categoria)
+)
+UPDATE sub
+SET sub.FK_Categoria = cat.SK_Categoria
+FROM Dim_Subcategoria sub
+JOIN Mapeo m ON m.Subcategoria = sub.Name
+JOIN Dim_Categoria cat ON cat.Name = m.Categoria;
